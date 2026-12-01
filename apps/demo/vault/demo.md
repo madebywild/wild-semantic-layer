@@ -5,7 +5,7 @@ desc: Live example of a consumer app using the semantic layer package.
 status: active
 owner: tom@wild.as
 audience: [agents, eng]
-last_verified: 2026-05-26
+last_verified: 2026-12-01
 ttl_days: 180
 tags: [demo]
 layer: demo
