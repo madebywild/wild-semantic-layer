@@ -111,8 +111,10 @@ exists, the workflow creates the matching GitHub Release from the same tag with
 generated release notes. Do not create a GitHub Release manually first; the git
 tag is the release source of truth.
 
-The workflow expects the repository secret `NPM_TOKEN` to contain an npm token
-with publish access to the `@madebywild` scope. Bump
-`packages/semantic-layer/package.json` before publishing a new release; npm will
-not accept republishing an existing version. The package is configured for
-public scoped publishing through `publishConfig.access: public`.
+The npm package trusts `publish.yml` in `madebywild/wild-semantic-layer` for direct
+publishing. GitHub Actions uses its OpenID Connect identity through the
+workflow's `id-token: write` permission. See the [npm trusted publishing
+documentation](https://docs.npmjs.com/trusted-publishers/).
+
+Bump `packages/semantic-layer/package.json` before publishing a new release.
+The package publishes publicly through its `publishConfig` settings.
