@@ -118,3 +118,18 @@ documentation](https://docs.npmjs.com/trusted-publishers/).
 
 Bump `packages/semantic-layer/package.json` before publishing a new release.
 The package publishes publicly through its `publishConfig` settings.
+
+## Project and release profile
+
+Dendron-style semantic documentation layer that validates a Markdown vault like source code. GitHub default branch `main`.
+
+### Verification
+
+- Repository root uses [pnpm-lock.yaml](pnpm-lock.yaml). Existing setup and checks include `pnpm install --frozen-lockfile`, `pnpm run lint`, `pnpm run typecheck`, `pnpm run check`, `pnpm run test`, `pnpm run build`.
+
+### Release targets
+
+
+- [Release Package](.github/workflows/publish.yml) runs on `push` tags `v*.*.*`.
+
+[Deployment](#deployment) records the npm package release from a SemVer tag on `main`. Verify the published version and affected consumer behavior. The package checks and npm release are the applicable release gates for the library.
